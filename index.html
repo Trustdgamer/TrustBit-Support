@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustBit Support - Report an Issue</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #2b1055, #7597de, #6e8efb, #a777e3);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      overflow-y: auto;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 35px 25px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 1s ease forwards;
+      margin: 60px 0;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.7em;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    p {
+      text-align: center;
+      font-size: 0.9em;
+      color: #e0e0e0;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.85em;
+      color: #fff;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 18px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 0.95em;
+      transition: 0.3s;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #d9d9d9;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .file-upload {
+      border: 2px dashed rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 22px;
+      transition: 0.3s;
+    }
+
+    .file-upload:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .file-upload input { display: none; }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6e8efb, #a777e3);
+      color: #fff;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(167, 119, 227, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 0.85em;
+      color: #dcdcdc;
+    }
+
+    /* Toasts */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s, bottom 0.4s;
+      z-index: 999;
+    }
+    .toast.show {
+      opacity: 1;
+      bottom: 40px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px 18px;
+        width: 92%;
+      }
+      h2 {
+        font-size: 1.45em;
+      }
+    }
+    select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: rgba(206, 255, 248, 0.233);
+  color: #fff;
+}
+option {
+  background-color: #356e6e; /* dark dropdown background */
+  color: #fff;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>TrustBit Support</h2>
+    <p>Report an issue or send feedback, we’ll respond promptly.</p>
+
+    <form id="reportForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" placeholder="Kallmetrust" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="youremail@email.com" required>
+
+      <label for="type">What can we help you with?</label>
+      <select id="type" required>
+        <option value="Bug Report">Bug Report</option>
+        <option value="Feature Request">bot command Request</option>
+        <option value="Feedback">Feedback</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="description">Your Message</label>
+      <textarea id="description" rows="4" placeholder="Describe your issue..." required></textarea>
+
+      <label>Attachments (optional)</label>
+      <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" accept="image/*">
+        <p id="fileLabel">📎 Click to upload image</p>
+      </div>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+
+    <footer>Powered by <b>Trust</b></footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const BOT_TOKEN = "8137356481:AAGqCXO6VQn7QAm8ylR8sKW6g9uFnVOccOo"; // Replace
+    const CHAT_ID = "6499793556"; // Replace
+
+    const form = document.getElementById("reportForm");
+    const fileInput = document.getElementById("fileInput");
+    const fileLabel = document.getElementById("fileLabel");
+    const toast = document.getElementById("toast");
+
+    const showToast = (msg, duration = 3000) => {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), duration);
+    };
+
+    fileInput.addEventListener("change", () => {
+      fileLabel.textContent = fileInput.files.length > 0 ? fileInput.files[0].name : "📎 Click to upload image";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const type = document.getElementById("type").value;
+      const description = document.getElementById("description").value.trim();
+      const image = fileInput.files[0];
+
+      if (!name || !email || !description) {
+        showToast("⚠️ Please fill in all required fields");
+        return;
+      }
+
+      const message = `
+🆘 *New Support Request*
+👤 Name: ${name}
+📧 Email: ${email}
+🗂 Type: ${type}
+💬 Message:
+${description}
+      `;
+
+      showToast("⏳ Sending...");
+
+      try {
+        if (image) {
+          const formData = new FormData();
+          formData.append("chat_id", CHAT_ID);
+          formData.append("caption", message);
+          formData.append("photo", image);
+          formData.append("parse_mode", "Markdown");
+
+          await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+            method: "POST",
+            body: formData,
+          });
+        } else {
+          await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: CHAT_ID,
+              text: message,
+              parse_mode: "Markdown",
+            }),
+          });
+        }
+
+        showToast("✅ Report sent successfully!");
+        form.reset();
+        fileLabel.textContent = "📎 Click to upload image";
+      } catch (error) {
+        console.error(error);
+        showToast("❌ Failed to send. Try again.");
+      }
+    });
+  </script>
+
+</body>
+</html>
